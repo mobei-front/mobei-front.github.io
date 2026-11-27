@@ -29,6 +29,7 @@ export default function DateTimeDisplay({ compact }: Props) {
     return () => clearInterval(timer);
   }, []);
 
+  const timeDisplay = useMemo(() => {
   const hours = padZero(time.getHours());
   const minutes = padZero(time.getMinutes());
   const seconds = padZero(time.getSeconds());
@@ -36,17 +37,19 @@ export default function DateTimeDisplay({ compact }: Props) {
   const month = padZero(time.getMonth() + 1);
   const day = padZero(time.getDate());
   const weekDay = weekDays[time.getDay()];
+    return { hours, minutes, seconds, year, month, day, weekDay };
+  }, [time]);
 
   if (compact) {
     return (
       <div className="glass-card p-2.5 sm:p-3 md:p-4 glow-border h-full flex flex-col justify-center">
         <div className="text-center">
           <div className="font-mono text-lg sm:text-xl md:text-2xl lg:text-3xl font-bold text-cyan-glow glow-text tracking-wider">
-            {hours}:{minutes}
-            <span className="text-xs sm:text-sm md:text-base opacity-60">:{seconds}</span>
+            {timeDisplay.hours}:{timeDisplay.minutes}
+            <span className="text-xs sm:text-sm md:text-base opacity-60">:{timeDisplay.seconds}</span>
           </div>
           <div className="mt-0.5 sm:mt-1 text-midnight-100 text-[10px] sm:text-xs md:text-sm font-light font-serif">
-            {month}月{day}日 · {weekDay}
+            {timeDisplay.month}月{timeDisplay.day}日 · {timeDisplay.weekDay}
           </div>
           <div className="mt-0.5 text-cyan-soft/60 text-[9px] sm:text-[10px] md:text-xs">
             北京时间
@@ -60,11 +63,11 @@ export default function DateTimeDisplay({ compact }: Props) {
     <div className="glass-card p-4 sm:p-5 lg:p-6 glow-border h-full flex flex-col justify-center">
       <div className="text-center">
         <div className="font-mono text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-bold text-cyan-glow glow-text tracking-wider">
-          {hours}:{minutes}
-          <span className="text-xl sm:text-2xl lg:text-3xl opacity-60">:{seconds}</span>
+          {timeDisplay.hours}:{timeDisplay.minutes}
+          <span className="text-xl sm:text-2xl lg:text-3xl opacity-60">:{timeDisplay.seconds}</span>
         </div>
         <div className="mt-2 sm:mt-3 text-midnight-100 text-xs sm:text-sm lg:text-base font-light tracking-wide font-serif">
-          {year}年{month}月{day}日 · {weekDay}
+          {timeDisplay.year}年{timeDisplay.month}月{timeDisplay.day}日 · {timeDisplay.weekDay}
         </div>
         <div className="mt-1 text-cyan-soft/60 text-[10px] sm:text-xs">
           北京时间
@@ -73,3 +76,5 @@ export default function DateTimeDisplay({ compact }: Props) {
     </div>
   );
 }
+
+export default React.memo(DateTimeDisplayComponent);
