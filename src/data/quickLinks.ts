@@ -18,8 +18,8 @@ export interface Project {
 }
 
 export const links: QuickLink[] = [
-  { name: '个人博客', icon: BookOpen, url: 'https://kb.mobei-forward.xyz', color: 'from-blue-500 to-cyan-500' },
   { name: 'GitHub', icon: Github, url: 'https://github.com/mobei-front', color: 'from-gray-500 to-gray-700' },
+  { name: '技术档案', icon: BookOpen, url: 'https://kb.mobei-forward.xyz', color: 'from-blue-500 to-cyan-500' },
   { name: '作品集', icon: LayoutGrid, action: 'portfolio', color: 'from-purple-500 to-pink-500' },
 ];
 
