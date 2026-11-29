@@ -24,7 +24,7 @@ npm run build
 
 ### 项目亮点速览
 
-- 🧭 **个人门户定位**：单页、单屏、无滚动的起始页仪表盘，聚合时间/天气/音乐/热搜/快捷入口
+- 🧭 **个人主页定位**：单页、单屏、无滚动的起始页仪表盘，聚合时间/天气/音乐/热搜/快捷入口
 - 🎨 **雨夜赛博风格**：深色主题 + 青色光晕 + 玻璃态卡片
 - 🌧️ **Canvas 天气动画**：雨/雪/雾/晴/多云/雷雨 6种天气效果
 - 🎵 **音乐播放器**：随机音乐、进度条、重试机制
@@ -41,7 +41,7 @@ npm run build
 
 ## 1. 项目概述
 
-本项目是一个**个人门户 / 起始页（Dashboard）**型网站，而不是内容型博客。
+本项目是一个**个人主页 / 起始页（Dashboard）**型网站，而不是内容型博客。
 
 - **形态**：单路由、单屏、无滚动的全屏仪表盘，打开即聚合时间、天气、音乐、B 站热搜、每日一言、历史上的今天与快捷入口
 - **内容**：站内不生产文章，博客内容位于外部 Knowledge Base 站点，这里只做入口聚合
@@ -87,8 +87,6 @@ src/
 │   ├── weather/         # 天气组件
 │   │   ├── WeatherCard.tsx
 │   │   └── WeatherEffect.tsx
-│   └── zodiac/          # 星座运势组件
-│       └── ZodiacFortune.tsx
 ├── pages/               # 页面目录
 │   └── Dashboard.tsx    # 主仪表盘页面
 ├── data/                # 静态数据目录
@@ -166,7 +164,6 @@ src/
 | **WeatherEffect** | Canvas 渲染天气动画效果 | WeatherStore | 雨/雪/雾/晴天/多云/雷雨动画，鼠标交互 |
 | **MusicPlayer** | 音乐播放器 | `v2.xxapi.cn/api/randomkuwo` | 播放控制、进度条、重试机制（10次） |
 | **QuickLinks** | 快捷入口导航 + 作品集弹窗 | `src/data/quickLinks.ts` | 个人博客、GitHub、作品集（点击打开模态框，支持遮罩 / 关闭按钮 / Esc 关闭） |
-| **ZodiacFortune** | 星座运势查询（组件已实现，当前未挂载到 Dashboard） | 本地随机生成 | 12星座选择，恋爱/事业/财运运势 |
 | **HistoryToday** | 历史上的今天事件 | `v2.xxapi.cn/api/history` | 日期解析、最多显示6条记录 |
 
 ### 3.3 状态管理
@@ -282,22 +279,14 @@ src/
   - 遮罩模糊 + 弹窗上滑淡入动画
 - 悬停动画效果（缩放、颜色变化）
 
-### 4.6 星座运势模块（未挂载）
-
-- 组件已实现，但当前未在 Dashboard 中挂载
-- 12 星座选择器
-- 随机生成运势（恋爱/事业/财运）
-- 运势等级用星级表示（★★★★★）
-- 星座图标和日期范围展示
-
-### 4.7 历史今天模块
+### 4.6 历史今天模块
 
 - 获取历史上今天的事件列表
 - 日期解析（正则匹配格式：`YYYY年MM月DD日 事件`）
 - 最多显示 6 条记录
 - 支持手动刷新
 
-### 4.8 B站热搜模块
+### 4.7 B站热搜模块
 
 - **数据源**：`v2.xxapi.cn/api/bilibilihot`
 - **缓存策略**：localStorage 缓存 30 分钟
@@ -588,7 +577,6 @@ Dashboard 挂载
 | 快捷导航 / 作品集 | [QuickLinks.tsx](file:///home/mobei/project/personal-website/client/src/components/links/QuickLinks.tsx) | 作品集, 模态框, 快捷入口 |
 | 静态数据 | [quickLinks.ts](file:///home/mobei/project/personal-website/client/src/data/quickLinks.ts) | links, projects, 个人博客, GitHub |
 | 通用工具 | [utils.ts](file:///home/mobei/project/personal-website/client/src/lib/utils.ts) | cn, clsx, tailwind-merge |
-| 星座运势 | [ZodiacFortune.tsx](file:///home/mobei/project/personal-website/client/src/components/zodiac/ZodiacFortune.tsx) | 12星座, 随机生成 |
 | 历史今天 | [HistoryToday.tsx](file:///home/mobei/project/personal-website/client/src/components/history/HistoryToday.tsx) | 历史事件, 日期解析 |
 | 全局样式 | [index.css](file:///home/mobei/project/personal-website/client/src/index.css) | 玻璃态, 光标, 波纹, 动画 |
 | 路由入口 | [App.tsx](file:///home/mobei/project/personal-website/client/src/App.tsx) | HashRouter, Routes |
@@ -656,7 +644,6 @@ A: 参考 [优化手段](#8-优化手段) 章节，检查是否引入了新的�
 | 问题 | 描述 | 位置 | 优先级 |
 |------|------|------|--------|
 | WeatherEffect 未启用 | Dashboard 中 WeatherEffect 组件被注释掉 | [Dashboard.tsx](file:///home/mobei/project/personal-website/client/src/pages/Dashboard.tsx#L195) | 中 |
-| 星座运势随机生成 | 星座运势数据为本地随机生成，未调用真实 API | [ZodiacFortune.tsx](file:///home/mobei/project/personal-website/client/src/components/zodiac/ZodiacFortune.tsx#L39) | 低 |
 
 ## 14. 部署方式
 

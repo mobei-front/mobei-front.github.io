@@ -216,7 +216,7 @@ export default function Dashboard() {
                 mobei
               </h1>
               <div className="mt-0.5 sm:mt-1 text-[10px] sm:text-xs md:text-sm text-cyan-300/80 font-serif">
-                个人门户网站
+                个人主页
               </div>
             </div>
           </div>
