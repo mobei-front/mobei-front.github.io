@@ -35,7 +35,7 @@ npm run build
 
 ### 第一次启动注意事项
 
-1. **天气接口**：当前硬编码为 `http://127.0.0.1:3000/上饶`，需要本地启动天气服务或修改地址
+1. **天气与定位接口**：使用 Open-Meteo、ipwho.is 和 BigDataCloud，无需 API Key 或本地服务，需确保网络可访问
 2. **第三方 API**：壁纸、音乐、语录、热搜等依赖 `v2.xxapi.cn`，需确保网络可访问
 3. **天气效果**：`WeatherEffect` 组件默认被注释，需要时手动启用
 
@@ -400,13 +400,13 @@ Dashboard 挂载
 
 | API | 用途 | 地址 | 响应格式 |
 |-----|------|------|----------|
-| 天气 API | 获取实时天气数据 | `http://127.0.0.1:3000/上饶` | JSON（tem, wea, humidity, win 等） |
+| 天气与空气质量 API | 获取实时天气、天气预报及空气质量 | `api.open-meteo.com/v1/forecast`、`air-quality-api.open-meteo.com/v1/air-quality` | JSON |
 | 壁纸 API | 获取每日壁纸 | `v2.xxapi.cn/api/wallpaper?fl=meizi` | JSON（code=200, data=图片URL） |
 | 语录 API | 获取每日一句 | `v2.xxapi.cn/api/aiqinggongyu` | JSON（code=200, data=语录文本） |
 | 音乐 API | 获取随机歌曲 | `v2.xxapi.cn/api/randomkuwo` | JSON（code=200, title, artist, url, cover） |
 | 历史 API | 获取历史事件 | `v2.xxapi.cn/api/history` | JSON（code=200, data=事件数组） |
-| 定位 API | IP 定位 | `ipapi.co/json/` | JSON（city 字段） |
-| 逆地理编码 | GPS 转城市 | `nominatim.openstreetmap.org/reverse` | JSON（address.city） |
+| 定位 API | IP 定位 | `ipwho.is/` | JSON（city、latitude、longitude 字段） |
+| 逆地理编码 | 经纬度转城市 | `api.bigdatacloud.net/data/reverse-geocode-client` | JSON（city、locality、principalSubdivision 字段） |
 
 ## 8. 优化手段
 
@@ -645,7 +645,7 @@ A: 检查 `body` 是否设置了 `cursor: none`，以及触摸设备会自动隐
 A: 确保卡片后面有内容（壁纸或其他元素），`backdrop-blur` 只对后面的内容生效。
 
 **Q: 天气数据加载失败？**
-A: 当前接口硬编码为 `http://127.0.0.1:3000/上饶`，需要本地启动服务或修改为可用的天气 API。
+A: 检查网络连接及控制台中的接口错误。天气和空气质量由 Open-Meteo 提供；定位失败时会依次回退到 IP 定位和默认城市（上饶）。
 
 **Q: 动画卡顿？**
 A: 参考 [优化手段](#8-优化手段) 章节，检查是否引入了新的重排/重绘元素。
@@ -663,7 +663,6 @@ A: 参考 [优化手段](#8-优化手段) 章节，检查是否引入了新的�
 
 | 问题 | 描述 | 位置 | 优先级 |
 |------|------|------|--------|
-| 天气 API 硬编码 | 天气接口 URL 硬编码为 `http://127.0.0.1:3000/上饶`，需要改为动态获取 | [weather.ts](file:///home/mobei/project/personal-website/client/src/store/weather.ts#L89) | 高 |
 | WeatherEffect 未启用 | Dashboard 中 WeatherEffect 组件被注释掉 | [Dashboard.tsx](file:///home/mobei/project/personal-website/client/src/pages/Dashboard.tsx#L195) | 中 |
 | 星座运势随机生成 | 星座运势数据为本地随机生成，未调用真实 API | [ZodiacFortune.tsx](file:///home/mobei/project/personal-website/client/src/components/zodiac/ZodiacFortune.tsx#L39) | 低 |
 

@@ -1,4 +1,4 @@
-import { Cloud, Sun, Wind, Droplets, CloudRain, Snowflake, CloudLightning, CloudFog, Eye, Gauge, Sunrise, Sunset, ThermometerSun, Activity, CloudOff, RefreshCw } from 'lucide-react';
+import { Cloud, Sun, Wind, Droplets, CloudRain, Snowflake, CloudLightning, CloudFog, Eye, Gauge, Sunrise, Sunset, ThermometerSun, Activity, CloudOff, RefreshCw, Info } from 'lucide-react';
 import { useWeatherStore } from '@/store/weather';
 
 interface Props {
@@ -24,7 +24,7 @@ function getAqiLevel(aqi: number): { label: string; color: string } {
 }
 
 export default function WeatherCard({ compact }: Props) {
-  const { data, isLoading, error, fetchWeather } = useWeatherStore();
+  const { data, isLoading, error, fetchWeather, isDefaultLocation } = useWeatherStore();
   const weather = data;
 
   if (isLoading) {
@@ -43,7 +43,7 @@ export default function WeatherCard({ compact }: Props) {
             <CloudOff className="w-5 h-5 sm:w-6 sm:h-6 text-midnight-400 mx-auto mb-1.5" />
             <div className="text-midnight-400 text-[10px] sm:text-xs">未获取到天气信息</div>
             <button
-              onClick={() => fetchWeather()}
+              onClick={() => fetchWeather(true)}
               className="mt-2 flex items-center justify-center gap-1 mx-auto text-[10px] sm:text-xs text-cyan-glow/70 hover:text-cyan-glow transition-colors"
             >
               <RefreshCw className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
@@ -60,7 +60,7 @@ export default function WeatherCard({ compact }: Props) {
         <div className="text-midnight-300 text-sm sm:text-base font-serif">未获取到天气信息</div>
         {error && <div className="text-midnight-500 text-xs mt-1">{error}</div>}
         <button
-          onClick={() => fetchWeather()}
+          onClick={() => fetchWeather(true)}
           className="mt-4 flex items-center gap-2 px-4 py-2 bg-cyan-glow/10 border border-cyan-glow/30 rounded-lg text-cyan-glow text-xs sm:text-sm hover:bg-cyan-glow/20 transition-colors"
         >
           <RefreshCw className="w-4 h-4" />
@@ -102,6 +102,21 @@ export default function WeatherCard({ compact }: Props) {
               <span>{weather.windDirection} {weather.windLevel}级</span>
             </div>
           </div>
+          {isDefaultLocation && (
+            <div className="mt-1 flex items-center justify-center gap-0.5 text-[8px] sm:text-[9px] text-amber-300/70">
+              <Info className="w-2 h-2 sm:w-2.5 sm:h-2.5" />
+              <span>定位不可用 · 默认城市</span>
+              <button
+                type="button"
+                onClick={() => fetchWeather(true)}
+                aria-label="重新定位并获取天气"
+                className="inline-flex items-center gap-0.5 text-cyan-glow/70 hover:text-cyan-glow transition-colors"
+              >
+                <RefreshCw className="w-2 h-2 sm:w-2.5 sm:h-2.5" />
+                重试
+              </button>
+            </div>
+          )}
         </div>
       </div>
     );
@@ -132,6 +147,21 @@ export default function WeatherCard({ compact }: Props) {
         <div className="mt-0.5 text-midnight-400 text-[10px]">
           最高 {weather.temperatureMax}° / 最低 {weather.temperatureMin}°
         </div>
+        {isDefaultLocation && (
+          <div className="mt-1 flex items-center justify-center gap-1 text-[10px] text-amber-300/80">
+            <Info className="w-3 h-3" />
+            <span>定位不可用，当前为默认城市天气</span>
+            <button
+              type="button"
+              onClick={() => fetchWeather(true)}
+              aria-label="重新定位并获取天气"
+              className="inline-flex items-center gap-1 text-cyan-glow/70 hover:text-cyan-glow transition-colors"
+            >
+              <RefreshCw className="w-3 h-3" />
+              重试
+            </button>
+          </div>
+        )}
       </div>
 
       <div className="cyber-line my-2 sm:my-3 flex-shrink-0" />

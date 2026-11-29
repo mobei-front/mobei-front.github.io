@@ -313,7 +313,7 @@ export default function Dashboard() {
 
           {showApiNotice && (
             <div className="mt-2 p-2 sm:p-3 glass-card text-center text-[10px] sm:text-xs text-midnight-300/70 max-w-xl mx-auto animate-fade-in">
-              天气数据来自 yiketianqi.com，音乐数据来自酷我音乐API，每日一言来自爱情公寓接口，B站热搜来自公开API。仅供学习交流使用。
+              数据皆来自公共 API，仅供学习交流使用。
             </div>
           )}
         </footer>
