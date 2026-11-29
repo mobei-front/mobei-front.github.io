@@ -325,7 +325,7 @@ export default function WeatherEffect({ interactiveElements = [] }: WeatherEffec
   const { data: weatherData } = useWeatherStore();
   const weatherType = weatherData ? getWeatherType(weatherData) : 'sunny';
   const windAngle = weatherData ? getWindAngle(weatherData.windDirection) : 0;
-  const windForce = weatherData ? Math.min(weatherData.windLevel * 0.3, 2) : 0.5;
+  const windForce = 0.5;
 
   useEffect(() => {
     const shouldPlayRain = weatherType === 'rain' || weatherType === 'heavy_rain' || weatherType === 'thunder';

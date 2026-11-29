@@ -162,7 +162,7 @@ src/
 |------|------|--------|----------|
 | **DateTimeDisplay** | 显示北京时间（时分秒、年月日、星期） | 内置 `setInterval` 计时器 | 每秒自动更新，支持紧凑模式 |
 | **DailyQuote** | 展示每日一句（爱情公寓风格） | `v2.xxapi.cn/api/aiqinggongyu` | 支持手动刷新，加载状态提示 |
-| **WeatherCard** | 显示实时天气信息 | WeatherStore | 温度、湿度、风速、空气质量、日出日落、体感温度、能见度、气压，支持紧凑模式 |
+| **WeatherCard** | 显示实时天气信息 | WeatherStore | 城市、温度、天气、湿度、风向，支持紧凑模式与定位降级重试 |
 | **WeatherEffect** | Canvas 渲染天气动画效果 | WeatherStore | 雨/雪/雾/晴天/多云/雷雨动画，鼠标交互 |
 | **MusicPlayer** | 音乐播放器 | `v2.xxapi.cn/api/randomkuwo` | 播放控制、进度条、重试机制（10次） |
 | **QuickLinks** | 快捷入口导航 + 作品集弹窗 | `src/data/quickLinks.ts` | 个人博客、GitHub、作品集（点击打开模态框，支持遮罩 / 关闭按钮 / Esc 关闭） |
@@ -186,7 +186,6 @@ src/
   - `fetchWeather()`: 获取天气数据
 
 - **辅助函数**：
-  - `getWeatherIcon(weather)`: 根据天气文字获取图标类型
   - `getWeatherType(data)`: 判断天气类型（sunny/cloudy/rain/heavy_rain/snow/heavy_snow/thunder/fog）
 
 - **WeatherData 接口字段**：
@@ -195,16 +194,9 @@ src/
 |------|------|------|
 | city | string | 城市名称 |
 | temperature | number | 当前温度 |
-| temperatureMax | number | 最高温度 |
-| temperatureMin | number | 最低温度 |
-| weather | string | 天气描述 |
+| weather | string | 常见中文天气描述 |
 | humidity | number | 湿度 |
 | windDirection | string | 风向 |
-| windLevel | number | 风力等级 |
-| sunrise | string | 日出时间 |
-| sunset | string | 日落时间 |
-| airQuality | string | 空气质量等级 |
-| aqi | number | AQI指数 |
 
 ### 3.4 样式架构
 
@@ -257,8 +249,8 @@ src/
 
 ### 4.3 天气模块
 
-- **数据获取**：通过浏览器定位或 IP 定位获取城市，然后调用天气 API
-- **数据展示**：温度、湿度、风力、空气质量、日出日落时间
+- **数据获取**：通过浏览器定位或 IP 定位获取经纬度和中文城市名，再调用天气 API；全部定位失败时使用北京
+- **数据展示**：城市、温度、天气、湿度和风向
 - **动画效果**（Canvas）：
   - 雨：雨滴下落、涟漪、水花
   - 雪：雪花飘落、鼠标交互
@@ -400,7 +392,7 @@ Dashboard 挂载
 
 | API | 用途 | 地址 | 响应格式 |
 |-----|------|------|----------|
-| 天气与空气质量 API | 获取实时天气、天气预报及空气质量 | `api.open-meteo.com/v1/forecast`、`air-quality-api.open-meteo.com/v1/air-quality` | JSON |
+| 天气 API | 获取当前温度、天气、湿度和风向 | `api.open-meteo.com/v1/forecast` | JSON |
 | 壁纸 API | 获取每日壁纸 | `v2.xxapi.cn/api/wallpaper?fl=meizi` | JSON（code=200, data=图片URL） |
 | 语录 API | 获取每日一句 | `v2.xxapi.cn/api/aiqinggongyu` | JSON（code=200, data=语录文本） |
 | 音乐 API | 获取随机歌曲 | `v2.xxapi.cn/api/randomkuwo` | JSON（code=200, title, artist, url, cover） |
@@ -589,7 +581,7 @@ Dashboard 挂载
 | 主页面 | [Dashboard.tsx](file:///home/mobei/project/personal-website/client/src/pages/Dashboard.tsx) | Dashboard, 布局, 壁纸, 热搜 |
 | 天气状态 | [weather.ts](file:///home/mobei/project/personal-website/client/src/store/weather.ts) | Zustand, fetchWeather, WeatherData |
 | 天气动画 | [WeatherEffect.tsx](file:///home/mobei/project/personal-website/client/src/components/weather/WeatherEffect.tsx) | Canvas, 雨滴, 对象池 |
-| 天气卡片 | [WeatherCard.tsx](file:///home/mobei/project/personal-website/client/src/components/weather/WeatherCard.tsx) | AQI, 日出日落, 体感温度 |
+| 天气卡片 | [WeatherCard.tsx](file:///home/mobei/project/personal-website/client/src/components/weather/WeatherCard.tsx) | 城市, 温度, 天气, 湿度, 风向 |
 | 日期时间 | [DateTimeDisplay.tsx](file:///home/mobei/project/personal-website/client/src/components/datetime/DateTimeDisplay.tsx) | 北京时间, setInterval |
 | 音乐播放器 | [MusicPlayer.tsx](file:///home/mobei/project/personal-website/client/src/components/music/MusicPlayer.tsx) | audio, randomkuwo, 重试 |
 | 每日一句 | [DailyQuote.tsx](file:///home/mobei/project/personal-website/client/src/components/quote/DailyQuote.tsx) | aiqinggongyu, 语录 |
@@ -645,7 +637,7 @@ A: 检查 `body` 是否设置了 `cursor: none`，以及触摸设备会自动隐
 A: 确保卡片后面有内容（壁纸或其他元素），`backdrop-blur` 只对后面的内容生效。
 
 **Q: 天气数据加载失败？**
-A: 检查网络连接及控制台中的接口错误。天气和空气质量由 Open-Meteo 提供；定位失败时会依次回退到 IP 定位和默认城市（上饶）。
+A: 检查网络连接及控制台中的接口错误。天气数据由 Open-Meteo 提供；定位失败时会依次回退到 IP 定位和默认城市（北京）。
 
 **Q: 动画卡顿？**
 A: 参考 [优化手段](#8-优化手段) 章节，检查是否引入了新的重排/重绘元素。
