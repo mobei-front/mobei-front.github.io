@@ -1,12 +1,12 @@
+import React, { useState, useEffect, useCallback } from 'react';
 import { Quote, RefreshCw } from 'lucide-react';
-import { useState, useEffect } from 'react';
 
-export default function DailyQuote() {
+function DailyQuoteComponent() {
   const [quote, setQuote] = useState('');
   const [author, setAuthor] = useState('');
   const [isLoading, setIsLoading] = useState(true);
 
-  const fetchQuote = async () => {
+  const fetchQuote = useCallback(async () => {
     setIsLoading(true);
     try {
       const res = await fetch('https://v2.xxapi.cn/api/aiqinggongyu');
@@ -37,11 +37,11 @@ export default function DailyQuote() {
     } finally {
       setIsLoading(false);
     }
-  };
+  }, []);
 
   useEffect(() => {
     fetchQuote();
-  }, []);
+  }, [fetchQuote]);
 
   return (
     <div className="glass-card p-3 sm:p-4 md:p-5 lg:p-6 glow-border h-full flex flex-col justify-center">
@@ -71,3 +71,5 @@ export default function DailyQuote() {
     </div>
   );
 }
+
+export default React.memo(DailyQuoteComponent);

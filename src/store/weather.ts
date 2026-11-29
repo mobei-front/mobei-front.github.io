@@ -86,19 +86,12 @@ export const useWeatherStore = create<WeatherStore>((set, get) => ({
         city = await get().fetchLocation() || '';
       }
 
-      let url = 'https://v1.yiketianqi.com/free/day?unescape=1';
-      const appid = import.meta.env.VITE_WEATHER_APPID;
-      const appsecret = import.meta.env.VITE_WEATHER_APPSECRET;
-      if (appid && appsecret) {
-        url += `&appid=${appid}&appsecret=${appsecret}`;
-      }
-      if (city) {
-        url += `&city=${encodeURIComponent(city)}`;
-      }
+      let url = 'http://127.0.0.1:3000/上饶' // +  encodeURIComponent(city);
+
 
       const res = await fetch(url);
       const result = await res.json();
-      
+      console.log("天气接口返回:", result);
       if (result && !result.errcode) {
         const d = result;
         const weather: WeatherData = {
@@ -130,7 +123,7 @@ export const useWeatherStore = create<WeatherStore>((set, get) => ({
         set({ data: null, error: result?.msg || '获取天气失败' });
       }
     } catch (err) {
-      console.error('天气接口调用失败', err);
+      console.error('天气接口调用失败' + err);
       set({ data: null, error: '获取天气失败' });
     } finally {
       set({ isLoading: false });

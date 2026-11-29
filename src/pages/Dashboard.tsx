@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { RefreshCw, Flame, Info } from 'lucide-react';
-import WeatherEffect from '@/components/weather/WeatherEffect';
+// import WeatherEffect from '@/components/weather/WeatherEffect';
 import DateTimeDisplay from '@/components/datetime/DateTimeDisplay';
 import MusicPlayer from '@/components/music/MusicPlayer';
 import DailyQuote from '@/components/quote/DailyQuote';
@@ -44,21 +44,20 @@ export default function Dashboard() {
     if (!cursor) return;
 
     const handleMove = (e: MouseEvent) => {
-      cursor.style.left = e.clientX + 'px';
-      cursor.style.top = e.clientY + 'px';
+      cursor.style.transform = `translate(${e.clientX}px, ${e.clientY}px)`;
     };
 
     const handleOver = (e: MouseEvent) => {
       const target = e.target as HTMLElement;
-      if (target.closest('button, a, [role="button"]')) {
+      if (target.closest('button, a, [role="button"], [data-hover]')) {
         cursor.classList.add('hover');
       } else {
         cursor.classList.remove('hover');
       }
     };
 
-    window.addEventListener('mousemove', handleMove);
-    window.addEventListener('mouseover', handleOver);
+    window.addEventListener('mousemove', handleMove, { passive: true });
+    window.addEventListener('mouseover', handleOver, { passive: true });
 
     return () => {
       window.removeEventListener('mousemove', handleMove);
@@ -72,15 +71,21 @@ export default function Dashboard() {
   }, []);
 
   useEffect(() => {
+    const MAX_RIPPLES = 5;
+    let rippleCount = 0;
+
     const handleClick = (e: MouseEvent) => {
+      if (rippleCount >= MAX_RIPPLES) return;
+
+      rippleCount++;
       const ripple = document.createElement('div');
       ripple.className = 'click-ripple';
-      ripple.style.left = e.clientX + 'px';
-      ripple.style.top = e.clientY + 'px';
+      ripple.style.transform = `translate(${e.clientX}px, ${e.clientY}px)`;
       document.body.appendChild(ripple);
 
       setTimeout(() => {
         ripple.remove();
+        rippleCount--;
       }, 600);
     };
 
@@ -97,7 +102,17 @@ export default function Dashboard() {
         const data = await res.json();
         if (data?.code === 200 && data?.data) {
           const url = typeof data.data === 'string' ? data.data : data.data.url;
-          if (url) setWallpaper(url);
+          if (url) {
+            const img = new Image();
+            img.decoding = 'async';
+            img.onload = () => {
+              setWallpaper(url);
+            };
+            img.onerror = () => {
+              console.error('壁纸图片加载失败');
+            };
+            img.src = url;
+          }
         }
       } catch (err) {
         console.error('壁纸加载失败', err);
@@ -167,9 +182,9 @@ export default function Dashboard() {
       )}
 
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-1/4 left-1/4 w-64 h-64 bg-cyan-glow/5 rounded-full blur-[80px] animate-pulse" />
-        <div className="absolute bottom-1/4 right-1/4 w-48 h-48 bg-blue-500/5 rounded-full blur-[60px] animate-pulse" style={{ animationDelay: '1s' }} />
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[400px] h-[400px] bg-cyan-glow/3 rounded-full blur-[100px]" />
+        <div className="absolute top-1/4 left-1/4 w-64 h-64 bg-cyan-glow/5 rounded-full blur-[60px] animate-pulse" style={{ willChange: 'opacity' }} />
+        <div className="absolute bottom-1/4 right-1/4 w-48 h-48 bg-blue-500/5 rounded-full blur-[40px] animate-pulse" style={{ animationDelay: '1s', willChange: 'opacity' }} />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[300px] h-[300px] bg-cyan-glow/3 rounded-full blur-[80px]" />
       </div>
 
       <div className="absolute inset-0 opacity-[0.015]" style={{
@@ -177,7 +192,7 @@ export default function Dashboard() {
         backgroundSize: '40px 40px',
       }} />
 
-      <WeatherEffect interactiveElements={interactiveElements} />
+      {/* <WeatherEffect interactiveElements={interactiveElements} /> */}
 
       <main className="relative z-20 w-full h-full flex flex-col px-3 sm:px-6 md:px-10 lg:px-16 xl:px-24 2xl:px-32 pt-10 sm:pt-12 md:pt-14 lg:pt-16 xl:pt-20 pb-4 sm:pb-5 md:pb-6">
         <div className="max-w-[1400px] xl:max-w-[1600px] 2xl:max-w-[1800px] mx-auto flex-1 w-full grid grid-cols-12 grid-rows-2 gap-1.5 sm:gap-2 md:gap-3 lg:gap-4 min-h-0">

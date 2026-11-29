@@ -1,13 +1,11 @@
-import { useEffect, useState } from 'react';
+import React, { useEffect, useState, useMemo } from 'react';
 
-// 计算北京时间
 function getBeijingTime(): Date {
   const now = new Date();
   const utc = now.getTime() + now.getTimezoneOffset() * 60000;
   return new Date(utc + 8 * 3600000);
 }
 
-// 补零
 function padZero(num: number): string {
   return num.toString().padStart(2, '0');
 }
@@ -18,7 +16,7 @@ interface Props {
   compact?: boolean;
 }
 
-export default function DateTimeDisplay({ compact }: Props) {
+function DateTimeDisplayComponent({ compact }: Props) {
   const [time, setTime] = useState<Date>(getBeijingTime());
 
   // 每秒更新
@@ -30,13 +28,13 @@ export default function DateTimeDisplay({ compact }: Props) {
   }, []);
 
   const timeDisplay = useMemo(() => {
-  const hours = padZero(time.getHours());
-  const minutes = padZero(time.getMinutes());
-  const seconds = padZero(time.getSeconds());
-  const year = time.getFullYear();
-  const month = padZero(time.getMonth() + 1);
-  const day = padZero(time.getDate());
-  const weekDay = weekDays[time.getDay()];
+    const hours = padZero(time.getHours());
+    const minutes = padZero(time.getMinutes());
+    const seconds = padZero(time.getSeconds());
+    const year = time.getFullYear();
+    const month = padZero(time.getMonth() + 1);
+    const day = padZero(time.getDate());
+    const weekDay = weekDays[time.getDay()];
     return { hours, minutes, seconds, year, month, day, weekDay };
   }, [time]);
 
