@@ -19,7 +19,7 @@ export interface Project {
 
 export const links: QuickLink[] = [
   { name: '个人博客', icon: BookOpen, url: 'https://kb.mobei-forward.xyz', color: 'from-blue-500 to-cyan-500' },
-  { name: 'GitHub', icon: Github, url: 'https://github.com/mobei-isfroth', color: 'from-gray-500 to-gray-700' },
+  { name: 'GitHub', icon: Github, url: 'https://github.com/mobei-front', color: 'from-gray-500 to-gray-700' },
   { name: '作品集', icon: LayoutGrid, action: 'portfolio', color: 'from-purple-500 to-pink-500' },
 ];
 
@@ -38,12 +38,5 @@ export const projects: Project[] = [
     color: 'from-purple-500 to-pink-500',
     tags: ['实时通信', '即时消息'],
     pending: true,
-  },
-  {
-    name: '个人主页',
-    icon: '主',
-    color: 'from-blue-500 to-cyan-500',
-    tags: ['React', 'TypeScript', 'Tailwind CSS'],
-    url: 'https://www.mobei-forward.xyz',
   },
 ];
