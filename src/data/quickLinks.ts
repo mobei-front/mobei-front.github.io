@@ -26,7 +26,7 @@ export const links: QuickLink[] = [
 // 作品集数据，按需维护
 export const projects: Project[] = [
   {
-    name: '数智体测管理系统',
+    name: '数智体测管理平台',
     icon: '体',
     color: 'from-orange-500 to-rose-500',
     tags: ['校园', '体测', '数据管理'],
