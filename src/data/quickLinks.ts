@@ -19,7 +19,7 @@ export interface Project {
 
 export const links: QuickLink[] = [
   { name: 'GitHub', icon: Github, url: 'https://github.com/mobei-front', color: 'from-gray-500 to-gray-700' },
-  { name: '技术档案', icon: BookOpen, url: 'https://www.mobei-forward.xyz', color: 'from-blue-500 to-cyan-500' },
+  { name: '技术档案', icon: BookOpen, url: 'https://mobei-forward.xyz', color: 'from-blue-500 to-cyan-500' },
   { name: '作品集', icon: LayoutGrid, action: 'portfolio', color: 'from-purple-500 to-pink-500' },
 ];
 
